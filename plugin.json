@@ -1,0 +1,75 @@
+{
+  "Id": "32457cd4-8e0d-4826-a9f6-1656d7197202",
+  "Name": "i18n:plugin_name",
+  "Author": "qianlifeng",
+  "Version": "2.0.0",
+  "MinWoxVersion": "2.5.2",
+  "Description": "i18n:plugin_description",
+  "Icon": "relative:images/app.svg",
+  "TriggerKeywords": ["wc", "wordcount"],
+  "Runtime": "WASM",
+  "Website": "https://github.com/qianlifeng/Wox.Plugin.WordCount",
+  "Entry": "wox_plugin_wordcount.wasm",
+  "SupportedOS": ["windows", "linux", "darwin"],
+  "Lifecycle": { "Mode": "on_demand" },
+  "Permissions": {
+    "Capabilities": ["clipboard_write", "plugin_tools"]
+  },
+  "Features": [{ "Name": "querySelection" }],
+  "PluginTools": [
+    {
+      "Name": "count_text",
+      "Description": "Count words, characters, lines, and paragraphs in text",
+      "InputSchema": {
+        "type": "object",
+        "properties": { "text": { "type": "string" } },
+        "required": ["text"]
+      },
+      "OutputSchema": {
+        "type": "object",
+        "properties": {
+          "wordCount": { "type": "integer" },
+          "characterCount": { "type": "integer" },
+          "characterCountWithoutSpaces": { "type": "integer" },
+          "lineCount": { "type": "integer" },
+          "paragraphCount": { "type": "integer" }
+        },
+        "required": ["wordCount", "characterCount", "characterCountWithoutSpaces", "lineCount", "paragraphCount"]
+      },
+      "Annotations": { "ReadOnly": true, "Destructive": false, "Idempotent": true, "RequiresUI": false },
+      "Handler": "count_text"
+    }
+  ],
+  "I18n": {
+    "en_US": {
+      "plugin_name": "WordCount",
+      "plugin_description": "Count words and text statistics from a query or selection",
+      "usage_title": "Type text or select text",
+      "usage_subtitle": "Enter text after wc, or run wc on selected text",
+      "result_title": "Word Count",
+      "words": "%s words",
+      "word": "%s word",
+      "characters": "%s characters",
+      "without_spaces": "%s without spaces",
+      "lines": "%s lines",
+      "paragraphs": "%s paragraphs",
+      "copy_stats": "Copy statistics",
+      "copied": "Statistics copied"
+    },
+    "zh_CN": {
+      "plugin_name": "词数统计",
+      "plugin_description": "统计查询或选中文本的词数和文本信息",
+      "usage_title": "输入文本或先选中文本",
+      "usage_subtitle": "在 wc 后输入文本，或对选中文本运行 wc",
+      "result_title": "词数统计",
+      "words": "%s 个词",
+      "word": "%s 个词",
+      "characters": "%s 个字符",
+      "without_spaces": "%s 个非空白字符",
+      "lines": "%s 行",
+      "paragraphs": "%s 段",
+      "copy_stats": "复制统计结果",
+      "copied": "统计结果已复制"
+    }
+  }
+}
